@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-bg-primary: #0f172a; /* Deep Navy/Charcoal */
+  --color-bg-secondary: #1e293b;
+  --color-accent: #d4af37; /* Gold */
+  --color-accent-light: #fde047;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-surface: rgba(255, 255, 255, 0.05);
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-gold {
+    color: var(--color-accent);
+  }
+
+  .bg-gold {
+    background-color: var(--color-accent);
+  }
+
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-button {
+    background: rgba(212, 175, 55, 0.9);
+    color: #0f172a;
+    transition: all 0.3s ease;
+  }
+
+  .glass-button:hover {
+    background: #fde047;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
