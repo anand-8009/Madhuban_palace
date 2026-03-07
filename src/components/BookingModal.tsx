@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Calendar, Users, Mail, Phone, User, MessageSquare, CheckCircle, AlertCircle } from 'lucide-react';
+import { X, Calendar, Users, Mail, Phone, User, MessageSquare, CheckCircle, AlertCircle, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -27,6 +27,7 @@ export default function BookingModal({ isOpen, onClose, initialData }: BookingMo
   });
 
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [sendToWhatsApp, setSendToWhatsApp] = useState(true);
 
   useEffect(() => {
     if (isOpen && initialData) {
@@ -48,6 +49,31 @@ export default function BookingModal({ isOpen, onClose, initialData }: BookingMo
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
+
+    // WhatsApp Logic
+    if (sendToWhatsApp) {
+      const message = `*New Booking Request - Madhuvan Palace*
+
+*Guest Details:*
+Name: ${formData.guest_name}
+Phone: ${formData.phone_number}
+Email: ${formData.guest_email}
+
+*Stay Details:*
+Check-in: ${formData.check_in_date}
+Check-out: ${formData.check_out_date}
+Guests: ${formData.guest_count}
+Room: ${formData.room_type}
+
+*Message:*
+${formData.message || 'None'}`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/918009076919?text=${encodedMessage}`;
+      
+      // Open in new tab immediately to avoid popup blockers
+      window.open(whatsappUrl, '_blank');
+    }
 
     const templateParams = {
       guest_name: formData.guest_name,
@@ -265,6 +291,21 @@ export default function BookingModal({ isOpen, onClose, initialData }: BookingMo
                       className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all resize-none"
                       placeholder="Any specific requirements or questions..."
                     />
+                  </div>
+
+                  {/* WhatsApp Checkbox */}
+                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-md border border-green-100">
+                    <input
+                      type="checkbox"
+                      id="whatsapp-checkbox"
+                      checked={sendToWhatsApp}
+                      onChange={(e) => setSendToWhatsApp(e.target.checked)}
+                      className="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
+                    />
+                    <label htmlFor="whatsapp-checkbox" className="text-sm text-gray-700 flex items-center gap-2 cursor-pointer select-none">
+                      <MessageCircle size={18} className="text-[#25D366]" fill="currentColor" color="white" />
+                      <span className="font-medium">Send booking details via WhatsApp</span>
+                    </label>
                   </div>
 
                   {status === 'error' && (
