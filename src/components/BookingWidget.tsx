@@ -1,15 +1,22 @@
 import { useState } from 'react';
 import { Calendar, Users, Search } from 'lucide-react';
 
-export default function BookingWidget() {
+interface BookingWidgetProps {
+  onBookNow: (data: any) => void;
+}
+
+export default function BookingWidget({ onBookNow }: BookingWidgetProps) {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('2');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would redirect to a booking engine
-    alert(`Searching availability for ${guests} guests from ${checkIn} to ${checkOut}`);
+    onBookNow({
+      checkIn,
+      checkOut,
+      guests
+    });
   };
 
   return (

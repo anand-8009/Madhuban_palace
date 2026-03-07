@@ -11,9 +11,12 @@ import Testimonials from './components/Testimonials';
 import Location from './components/Location';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import BookingModal from './components/BookingModal';
 
 export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [bookingData, setBookingData] = useState({});
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,19 +30,30 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleBookNow = (data = {}) => {
+    setBookingData(data);
+    setIsBookingModalOpen(true);
+  };
+
   return (
     <div className="font-sans antialiased text-slate-900 bg-white selection:bg-yellow-200 selection:text-slate-900">
-      <Navbar />
-      <Hero />
-      <BookingWidget />
+      <Navbar onBookNow={() => handleBookNow()} />
+      <Hero onBookNow={() => handleBookNow()} />
+      <BookingWidget onBookNow={(data: any) => handleBookNow(data)} />
       <About />
-      <Rooms />
+      <Rooms onBookNow={(roomName: string) => handleBookNow({ roomType: roomName })} />
       <Amenities />
       <Gallery />
       <Testimonials />
       <Location />
       <Footer />
       <WhatsAppButton />
+      
+      <BookingModal 
+        isOpen={isBookingModalOpen} 
+        onClose={() => setIsBookingModalOpen(false)} 
+        initialData={bookingData}
+      />
 
       {/* Scroll to Top Button */}
       <button

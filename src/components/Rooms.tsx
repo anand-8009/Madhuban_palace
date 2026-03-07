@@ -28,7 +28,11 @@ const rooms = [
   },
 ];
 
-export default function Rooms() {
+interface RoomsProps {
+  onBookNow: (roomName: string) => void;
+}
+
+export default function Rooms({ onBookNow }: RoomsProps) {
   return (
     <section id="rooms" className="py-24 bg-slate-50">
       <div className="container mx-auto px-6">
@@ -74,9 +78,12 @@ export default function Rooms() {
                   ))}
                 </div>
 
-                <a href="#book-now" className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-slate-900 hover:text-yellow-600 transition-colors group-hover:gap-3">
+                <button 
+                  onClick={() => onBookNow(room.name)}
+                  className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-slate-900 hover:text-yellow-600 transition-colors group-hover:gap-3"
+                >
                   Book Now <ArrowRight size={16} />
-                </a>
+                </button>
               </div>
             </motion.div>
           ))}

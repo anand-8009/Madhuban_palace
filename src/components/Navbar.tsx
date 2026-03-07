@@ -2,7 +2,11 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Phone, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-export default function Navbar() {
+interface NavbarProps {
+  onBookNow: () => void;
+}
+
+export default function Navbar({ onBookNow }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -51,13 +55,13 @@ export default function Navbar() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-500 transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
-          <a
-            href="#book-now"
+          <button
+            onClick={onBookNow}
             className="px-6 py-2 bg-yellow-600 hover:bg-yellow-500 text-white text-sm uppercase tracking-widest font-medium transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-yellow-500/20 flex items-center gap-2"
           >
             <Calendar size={16} />
             Book Now
-          </a>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -89,13 +93,15 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <a
-                href="#book-now"
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onBookNow();
+                }}
                 className="mt-4 w-full py-3 bg-yellow-600 text-white text-center uppercase tracking-widest font-medium rounded-sm"
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 Book Your Stay
-              </a>
+              </button>
             </div>
           </motion.div>
         )}

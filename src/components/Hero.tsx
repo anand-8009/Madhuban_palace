@@ -1,7 +1,11 @@
 import { motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
-export default function Hero() {
+interface HeroProps {
+  onBookNow: () => void;
+}
+
+export default function Hero({ onBookNow }: HeroProps) {
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
       {/* Video Background */}
@@ -37,17 +41,17 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
-            <a
-              href="#rooms"
+            <button
+              onClick={onBookNow}
               className="px-8 py-4 bg-yellow-600 hover:bg-yellow-500 text-white uppercase tracking-widest font-medium transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-yellow-500/20 rounded-sm"
             >
-              Explore Rooms
-            </a>
+              Book Your Stay
+            </button>
             <a
-              href="#about"
+              href="#rooms"
               className="px-8 py-4 border border-white/30 hover:bg-white/10 text-white uppercase tracking-widest font-medium transition-all duration-300 backdrop-blur-sm rounded-sm"
             >
-              Our Story
+              Explore Rooms
             </a>
           </div>
         </motion.div>
